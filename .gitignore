@@ -14,7 +14,7 @@ __pycache__/
 *.sqlite3
 !db.sqlite3
 # Journaux
-*.log
+!.log
 
 # Fichiers de configuration locaux
 .env.local

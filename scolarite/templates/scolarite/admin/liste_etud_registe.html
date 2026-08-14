@@ -3,19 +3,19 @@
 {% block content %}
 
 <div class="student-page">
+    <div class="student-header">
+        <h1>Liste des étudiants inscrits</h1>
 
-    <h1>Liste des étudiants inscrits</h1>
+        <form class="add-student"
+            action="{% url 'ajouter_etudiant' %}"
+            method="get">
 
-    <form class="add-student"
-          action="{% url 'ajouter_etudiant' %}"
-          method="get">
+            <button type="submit">
+                Ajouter un étudiant
+            </button>
 
-        <button type="submit">
-            Ajouter un étudiant
-        </button>
-
-    </form>
-
+        </form>
+    </div>
     <hr>
 
     <div class="table-container">

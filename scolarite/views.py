@@ -35,18 +35,9 @@ def role_requis(role):
     return decorateur
 
 
-@role_requis('admin')
-def admin_dashboard(request):
-    context = {
-        "nb_utilisateurs": Utilisateur.objects.count(),
-        "nb_etudiants": Etudiant.objects.count(),
-        "nb_professeurs": Professeur.objects.count(),
-        "nb_classes": Classe.objects.count(),
-        "nb_matieres": Matiere.objects.count(),
-    }
-    return render(request, "scolarite/admin/accueille_admin.html", context)
-
-
+# @role_requis('admin')
+# # def admin_dashboard(request):
+ 
 @role_requis('admin')
 def afficher_utilisateur(request):
     role = request.GET.get('role')
@@ -55,17 +46,17 @@ def afficher_utilisateur(request):
         utilisateurs = Utilisateur.objects.filter(role=role)
     else:
         utilisateurs = Utilisateur.objects.all()
-
     context = {
-        'utilisateurs': utilisateurs,
-        'role': role,
-    }
-
-    return render(
-        request,
-        'scolarite/admin/liste_user.html',
-        context
-    )
+            "nb_utilisateurs": Utilisateur.objects.count(),
+            "nb_etudiants": Etudiant.objects.count(),
+            "nb_professeurs": Professeur.objects.count(),
+            "nb_classes": Classe.objects.count(),
+            "nb_matieres": Matiere.objects.count(),
+            'utilisateurs': utilisateurs,
+            'role': role,
+        }
+    return render(request, "scolarite/admin/accueille_admin.html", context)
+    
 
 @role_requis('admin')
 def identifiant(request):
