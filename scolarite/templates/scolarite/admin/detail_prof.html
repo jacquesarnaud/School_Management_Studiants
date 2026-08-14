@@ -1,17 +1,45 @@
 {% extends "scolarite/admin/base.html" %}
 
-
 {% block content %}
 
-<h2>Détail du professeur</h2>
+<div class="detail-container">
 
-<p>Nom : {{ professeur.nom }}</p>
-<p>Prenom : {{ professeur.prenom }}</p>
-<p>Âge : {{ professeur.age }}</p>
-<p>Classe : {{ professeur.classe }}</p>
+<div class="detail-header">
+    <i class="fa-solid fa-chalkboard-user"></i>
+    <h2>Détail du professeur</h2>
+</div>
 
-<form action="{% url 'liste_prof'  %}" method="get">
-    <button type="submit">Retour</button>
+<div class="professeur-info">
+
+    <div class="info-row">
+        <span class="label">Nom</span>
+        <span class="value">{{ professeur.nom }}</span>
+    </div>
+
+    <div class="info-row">
+        <span class="label">Prénom</span>
+        <span class="value">{{ professeur.prenom }}</span>
+    </div>
+
+    <div class="info-row">
+        <span class="label">Âge</span>
+        <span class="value">{{ professeur.age }} ans</span>
+    </div>
+
+    <div class="info-row">
+        <span class="label">Classe</span>
+        <span class="value">{{ professeur.classe }}</span>
+    </div>
+
+</div>
+
+<form action="{% url 'liste_prof' %}" method="get" class="retour-form">
+    <button type="submit">
+        <i class="fa-solid fa-arrow-left"></i>
+        Retour
+    </button>
 </form>
+
+</div>
 
 {% endblock content %}

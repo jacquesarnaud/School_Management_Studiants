@@ -2,47 +2,86 @@
 
 {% block content %}
 
-{% for message in messages %}
-    <p>{{ message }}</p>
-{% endfor %}
+<div class="credentials-page">
 
-{% if role == 'etudiant' %}
-
-<h1>Identifiants de l'étudiant {{ nom }} {{ prenom }}</h1>
-<table border="1">
-    <tr>
-        <th>Matricule</th>
-        <td>{{ matricule }}</td>
-    </tr>
-    <tr>
-        <th>Email</th>
-        <td>{{ email }}</td>
-    </tr>
-    <tr>
-        <th>Mot de passe</th>
-        <td>{{ mot_de_passe }}</td>
-    </tr>
-</table>
-{% else %}
-<h1>Identifiants du professeur {{ nom }} {{ prenom }}</h1>
-<table border="1">
-    <tr>
-        <th>Email</th>
-        <td>{{ email }}</td>
-    </tr>
-    <tr>
-        <th>Mot de passe</th>
-        <td>{{ mot_de_passe }}</td>
-    </tr>
-</table>
-{% endif %}
+    <div class="credentials-messages">
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    </div>
 
 
+    {% if role == 'etudiant' %}
 
-<br>
+        <h1>
+            Identifiants de l'étudiant
+            {{ nom }} {{ prenom }}
+        </h1>
 
-<a href="{% url 'ajouter_etudiant' %}" class="btn btn-primary">
-    Ajouter un autre étudiant
-</a>
+        <table class="credentials-table">
+
+            <tr>
+                <th>Matricule</th>
+                <td>{{ matricule }}</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>{{ email }}</td>
+            </tr>
+
+            <tr>
+                <th>Mot de passe</th>
+                <td>
+                    <span class="password-value">
+                        {{ mot_de_passe }}
+                    </span>
+                </td>
+            </tr>
+
+        </table>
+
+    {% else %}
+
+        <h1>
+            Identifiants du professeur
+            {{ nom }} {{ prenom }}
+        </h1>
+
+        <table class="credentials-table">
+
+            <tr>
+                <th>Email</th>
+                <td>{{ email }}</td>
+            </tr>
+
+            <tr>
+                <th>Mot de passe</th>
+                <td>
+                    <span class="password-value">
+                        {{ mot_de_passe }}
+                    </span>
+                </td>
+            </tr>
+
+        </table>
+
+    {% endif %}
+
+
+    <div class="credentials-actions">
+
+        <a href="{% url 'ajouter_etudiant' %}"
+           class="credentials-button">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Ajouter un autre étudiant
+
+        </a>
+
+    </div>
+
+</div>
 
 {% endblock %}

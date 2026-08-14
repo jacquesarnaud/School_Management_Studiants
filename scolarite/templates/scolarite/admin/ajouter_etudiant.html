@@ -1,50 +1,28 @@
 {% extends "scolarite/admin/base.html" %}
 
-
 {% block content %}
 
-<form method="post">
-    
-    {% csrf_token %}
-    {% for message in messages  %}
-      {{message}}
-    {% endfor %}
+<div class="form-container">
 
-    {{ form.as_p }}
-    <button type="submit">
-        Ajouter
-    </button>
+    <h1>Ajouter un étudiant</h1>
 
-</form>
-    {% comment %} <div>
-        <label for="nom">Nom :</label>
-        <input type="text" id="nom" name="nom" required>
+    <div class="messages">
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
     </div>
 
-    <div>
-        <label for="prenom">Prénom :</label>
-        <input type="text" id="prenom" name="prenom" required>
-    </div>
+    <form class="admin-form" method="post">
+        {% csrf_token %}
 
-    <div>
-        <label for="age">Âge :</label>
-        <input type="number" id="age" name="age" required>
-    </div>
+        {{ form.as_p }}
 
-    <div>
-        <label for="classe_id"> Classe :</label>
-        <select id="classe_id" name="classe_id" required>
-            <option value="">-- Choisir une classe --</option>
+        <button type="submit">
+            <i class="fa-solid fa-user-plus"></i>
+            Ajouter
+        </button>
+    </form>
 
-            {% for classe in classes %}
-                <option value="{{ classe.id }}">
-                    {{ classe.nom_classe }}
-                </option>
-            {% endfor %}
-
-        </select>
-    </div> {% endcomment %}
-
- 
+</div>
 
 {% endblock content %}

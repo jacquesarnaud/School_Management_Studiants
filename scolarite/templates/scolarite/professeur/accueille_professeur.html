@@ -7,19 +7,18 @@
     <h1>Bienvenue, cher Professeur  👋</h1>
     <p>Tableau de bord du Professeur.</p>
 
-{% for n in professeur %}
 
     <div class="cards">
         <div class="card">      
-                <h3>Mes Classes : {{ n.classe }}</h3>   
+                <h3>Mes Classes : {{ professeur.classe }}</h3>   
         </div>
 
         <div class="card">
-            <h3>Matières : {{ n.matiere }}</h3>
+            <h3>Matières : {{ professeur.matiere }}</h3>
         </div>
  
     </div>
-    {% endfor %}
+
 
     <div class="section">
         <h2>Actions rapides</h2>

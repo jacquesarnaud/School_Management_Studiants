@@ -1,35 +1,151 @@
 {% extends "scolarite/admin/base.html" %}
 
+{% block content %}
 
- {% block content %}
-<table>
+<div class="user-page">
 
-<thead>
-<tr>
-    <th>email</th>
-    <th>role</th>
-</tr>
-</thead>
+    <div class="user-header">
 
-    {% for utilisateur in utilisateurs %}
-    <tr>
-        <td>{{ utilisateur.email }}</td>
-        <td>{{ utilisateur.role }}</td>
-        <td> 
-            <div style="display: flex; gap: 10px;">
-                <form action="" method="get">
-                    <button style="background-color: blue ;" type="submit">Détail</button>
-                </form>
-                <form action="" method="get">
-                    <button style="background-color: green" type="submit">Modifier</button>
-                </form>
-                <form action="" method="get">
-                    <button style="background-color: red;" type="submit">suprimer</button>
-                </form>
-            </div>
-        </td>
-    </tr>
-    {% endfor %}
-<tbody>
-</table>
+        <h1>Liste des utilisateurs</h1>
+
+        <!-- FILTRE PAR ROLE -->
+
+        <form class="role-filter" method="get">
+
+            <label for="role">
+                Filtrer par rôle :
+            </label>
+
+            <select name="role"
+                    id="role"
+                    onchange="this.form.submit()">
+
+                <option value=""
+                    {% if not role %}selected{% endif %}>
+                    Tous les utilisateurs
+                </option>
+
+                <option value="admin"
+                    {% if role == 'admin' %}selected{% endif %}>
+                    Administrateurs
+                </option>
+
+                <option value="professeur"
+                    {% if role == 'professeur' %}selected{% endif %}>
+                    Professeurs
+                </option>
+
+                <option value="etudiant"
+                    {% if role == 'etudiant' %}selected{% endif %}>
+                    Étudiants
+                </option>
+
+            </select>
+
+        </form>
+
+    </div>
+
+
+    <!-- TABLEAU -->
+
+    <div class="user-table-container">
+
+        <table class="user-table">
+
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for utilisateur in utilisateurs %}
+
+                <tr>
+
+                    <td>
+                        {{ utilisateur.email }}
+                    </td>
+
+                    <td class="user-role">
+
+                        {{ utilisateur.get_role_display }}
+
+                    </td>
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <form action="" method="get">
+
+                                <button class="btn-detail"
+                                        type="submit">
+
+                                    <i class="fa-solid fa-eye"></i>
+                                    Détail
+
+                                </button>
+
+                            </form>
+
+
+                            <form action="" method="get">
+
+                                <button class="btn-modifier"
+                                        type="submit">
+
+                                    <i class="fa-solid fa-pen"></i>
+                                    Modifier
+
+                                </button>
+
+                            </form>
+
+
+                            <form action="" method="get">
+
+                                <button class="btn-delete"
+                                        type="submit">
+
+                                    <i class="fa-solid fa-trash"></i>
+                                    Supprimer
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="3"
+                        class="empty-message">
+
+                        Aucun utilisateur trouvé pour ce rôle.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
 {% endblock content %}

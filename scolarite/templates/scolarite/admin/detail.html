@@ -1,17 +1,46 @@
 {% extends "scolarite/admin/base.html" %}
 
-
 {% block content %}
 
-<h2>Détail de l'étudiant</h2>
+<div class="detail-container">
 
-<p>Matricule : {{ etudiant.matricule }}</p>
-<p>Nom : {{ etudiant.nom }}</p>
-<p>Âge : {{ etudiant.age }}</p>
-<p>Classe : {{ etudiant.classe }}</p>
+    <div class="detail-header">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h2>Détail de l'étudiant</h2>
+    </div>
 
-<form action="{% url 'liste_etu'  %}" method="get">
-    <button type="submit">Retour</button>
-</form>
+    <div class="etudiant-info">
+
+        <div class="info-row">
+            <span class="label">Matricule</span>
+            <span class="value">{{ etudiant.matricule }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Nom</span>
+            <span class="value">{{ etudiant.nom }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Âge</span>
+            <span class="value">{{ etudiant.age }} ans</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Classe</span>
+            <span class="value">{{ etudiant.classe }}</span>
+        </div>
+
+    </div>
+
+    <form action="{% url 'liste_etu' %}" method="get" class="retour-form">
+        <button type="submit">
+            <i class="fa-solid fa-arrow-left"></i>
+            Retour
+        </button>
+    </form>
+
+
+</div>
 
 {% endblock content %}

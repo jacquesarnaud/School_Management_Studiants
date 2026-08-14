@@ -1,20 +1,31 @@
 {% extends "scolarite/admin/base.html" %}
 
-
 {% block content %}
 
-<form method="post">
-    
-    {% csrf_token %}
-    {% for message in messages  %}
-      {{message}}
-    {% endfor %}
+<div class="edit-form-container">
 
-    {{ form.as_p }}
-    <button type="submit">
-        Modifier
-    </button>
+    <h2>Modifier</h2>
 
-</form>
+    <div class="edit-messages">
 
-{% endblock  %} 
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+
+    </div>
+
+    <form class="edit-form" method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Modifier
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

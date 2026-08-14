@@ -1,0 +1,75 @@
+```html
+{% extends "scolarite/admin/base.html" %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="form-container">
+
+        <h2>Ajouter une Matiere</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Ajouter une Matiere
+            </button>
+        </form>
+
+    </div>
+
+    <div class="liste-container">
+
+        <h2>Liste des matieres</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom de la matieres</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for matiere in matieres %}
+
+                <tr>
+
+                    <td>
+                        {{ matiere.nom_matiere }}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'modifier_matiere' matiere.pk %}">
+                            Modifier
+                        </a>
+
+                        <a href="{% url 'supprimer_matiere' matiere.pk %}">
+                            Supprimer
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="2">
+                        Aucune classe enregistrée.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

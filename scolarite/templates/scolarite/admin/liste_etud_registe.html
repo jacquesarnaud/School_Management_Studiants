@@ -1,58 +1,107 @@
 {% extends "scolarite/admin/base.html" %}
 
 {% block content %}
-<h1>les listes des etudiants inscrits</h1>
 
-<form style="margin: 10px;display: flex; justify-content:right;" action="{% url 'ajouter_etudiant' %}" method="get">
-    <button  type="submit">Ajouter un étudiant</button>
-</form>
+<div class="student-page">
 
-<hr>
+    <h1>Liste des étudiants inscrits</h1>
 
+    <form class="add-student"
+          action="{% url 'ajouter_etudiant' %}"
+          method="get">
 
-<div style="display: flex; justify-content: space-between; margin: 20px;">
-    <div style="display: flex; justify-content:center;gap: 20px;">
-        <table>
+        <button type="submit">
+            Ajouter un étudiant
+        </button>
+
+    </form>
+
+    <hr>
+
+    <div class="table-container">
+
+        <table class="student-table">
+
             <thead>
-                <td>Nom</td>
-                <td>Prenom</td>
-                <td>Matricule</td>
-                <td>Classe</td>
-                <td>Action</td>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Matricule</th>
+                    <th>Classe</th>
+                    <th>Action</th>
+                </tr>
             </thead>
-            {% for etudiant in etudiants %}
 
             <tbody>
 
-                <th><p>{{ etudiant.nom }}</p></th>
-                <th><p>{{ etudiant.prenom }}</p></th>
-                <th><p>{{ etudiant.matricule }}</p></th>
-                <th><p>{{ etudiant.classe }}</p> </th>
-                <th>
-                    <div style="display: flex; gap: 10px;">
-                        <form action="{% url 'detail_etudiant' etudiant.id %}" method="get">
-                            <button style="background-color: blue ;" type="submit">Détail</button>
-                        </form>
-                        <form action="{% url 'modifier_etudiant' etudiant.id %}" method="get">
-                            <button style="background-color: green" type="submit">Modifier</button>
-                        </form>
-                        <form action="{% url 'suprimer_etudiant' etudiant.id %}" method="get">
-                            <button style="background-color: red;" type="submit">suprimer</button>
-                        </form>
-                    </div>
-                </th>
-            
+                {% for etudiant in etudiants %}
+
+                <tr>
+
+                    <td>{{ etudiant.nom }}</td>
+
+                    <td>{{ etudiant.prenom }}</td>
+
+                    <td>{{ etudiant.matricule }}</td>
+
+                    <td>{{ etudiant.classe }}</td>
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <form action="{% url 'detail_etudiant' etudiant.id %}"
+                                  method="get">
+
+                                <button class="btn-detail" type="submit">
+                                    <i class="fa-solid fa-eye"></i>
+                                    Détail
+                                </button>
+
+                            </form>
+
+                            <form action="{% url 'modifier_etudiant' etudiant.id %}"
+                                  method="get">
+
+                                <button class="btn-modifier" type="submit">
+                                    <i class="fa-solid fa-pen"></i>
+                                    Modifier
+                                </button>
+
+                            </form>
+
+                            <form action="{% url 'suprimer_etudiant' etudiant.id %}"
+                                  method="get">
+
+                                <button class="btn-delete" type="submit">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Supprimer
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        Aucun étudiant enregistré.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
             </tbody>
-            
-            {% empty %}
 
-                <p>Aucun étudiant enregistré.</p>
-         
-            {% endfor %} 
         </table>
+
     </div>
+
 </div>
-
-
 
 {% endblock %}

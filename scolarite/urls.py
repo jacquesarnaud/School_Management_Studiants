@@ -30,6 +30,14 @@ urlpatterns = [
     path('mes_absences',mes_absences,name='mes_absences'),
 
 
+    path('classes/', liste_classe, name='liste_classe'),
+    path('classe/modifier/<int:pk>/',modifier_classe,name='modifier_classe'),
+    path('classe/supprimer/<int:pk>/',supprimer_classe,name='supprimer_classe'),
+
+
+    path('matiere/', liste_matiere, name='liste_matiere'),
+    path('matiere/modifier/<int:pk>/',modifier_matiere,name='modifier_matiere'),
+    path('matiere/supprimer/<int:pk>/',supprimer_matiere,name='supprimer_matiere'),
 
 
 ]

@@ -123,3 +123,39 @@ AUTH_USER_MODEL = 'comptes.Utilisateur'
 LOGIN_REDIRECT_URL = "acceuille"
 LOGIN_URL = "login"
 LOGOUT_REDIRECT_URL = "login"
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+
+    'formatters': {
+        'standard': {
+            'format': '{asctime} | {levelname} | {name} | {message}',
+            'style': '{',
+        },
+    },
+
+    'handlers': {
+        'actions_file': {
+            'level': 'INFO',
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'logs/actions.log',
+            'formatter': 'standard',
+        },
+
+        'errors_file': {
+            'level': 'ERROR',
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'logs/errors.log',
+            'formatter': 'standard',
+        },
+    },
+
+    'loggers': {
+        'scolarite': {
+            'handlers': ['actions_file', 'errors_file'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+    },
+}
