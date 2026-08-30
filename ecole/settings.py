@@ -30,7 +30,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-wcf@e4+5do)h$dfh!pgadkk6!p#m*@b*qeg4lr3p4v$^@07ney'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
     "127.0.0.1",
@@ -85,21 +85,13 @@ WSGI_APPLICATION = 'ecole.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-if os.getenv("USE_TURSO", "False").lower() == "true":
-    DATABASES = {
-        "default": {
-            "ENGINE": "django_libsql",
-            "NAME": os.getenv("TURSO_DATABASE_URL"),
-            "AUTH_TOKEN": os.getenv("TURSO_AUTH_TOKEN"),
-        }
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
-else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
+}
 
 
 # Password validation
