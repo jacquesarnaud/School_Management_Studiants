@@ -141,8 +141,8 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 AUTH_USER_MODEL = 'comptes.Utilisateur'
 
 LOGIN_REDIRECT_URL = "acceuille"
-LOGIN_URL = "login"
-LOGOUT_REDIRECT_URL = "login"
+LOGIN_URL = "connexion"
+LOGOUT_REDIRECT_URL = "connexion"
 
 LOGGING = {
     'version': 1,
