@@ -1,77 +1,136 @@
 {% extends "scolarite/professeur/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'scolarite/prof/style_prof.css' %}">
+{% endblock %}
 
 {% block content %}
 
-<h1>Mes etudiants</h1>
+<div class="professeur-page">
 
-<table style="    border-collapse: separate; border-spacing: 20px 10px; width:90%;">
+    <div class="page-header">
 
-<thead>
-    <tr>
-        <th>Matricule</th>
-        <th>Nom</th>
-        <th>Prénom</th>
-        <th>Notes</th>
-        <th>Moyenne</th>
-        <th>Action</th>
-    </tr>
-</thead>
+        <div>
+            <h1>Mes étudiants</h1>
+            <p>Consultez les notes et les moyennes de vos étudiants.</p>
+        </div>
 
+        <div class="student-count">
+            <span>Étudiants</span>
+            <strong>{{ etudiants|length }}</strong>
+        </div>
 
-<tbody>
-
-{% for etudiant in etudiants %}
-
-<tr>
-
-    <td>
-        {{ etudiant.matricule }}
-    </td>
-
-    <td>
-        {{ etudiant.nom }}
-    </td>
-
-    <td>
-        {{ etudiant.prenom }}
-    </td>
+    </div>
 
 
-    <td >
-        {% for note in etudiant.notes %}
-        
-            {{ note.note }} |
+    <div class="students-card">
 
-        {% empty %}
+        <div class="students-table-container">
 
-            Aucune note
+            <table class="students-table">
 
-        {% endfor %}
-    </td>
+                <thead>
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Notes</th>
+                        <th>Moyenne</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
+                <tbody>
 
-    <td>
-        {% if etudiant.moyenne %}
-            {{ etudiant.moyenne|floatformat:2 }}/20
-        {% else %}
-            Aucune note
-        {% endif %}
-    </td>
+                    {% for etudiant in etudiants %}
 
+                    <tr>
 
-    <td>
-        <a href="{% url 'ajouter_note' etudiant.id %}">
-            Ajouter une note
-        </a>
-    </td>
+                        <td>
+                            <span class="matricule">
+                                {{ etudiant.matricule }}
+                            </span>
+                        </td>
 
+                        <td>
+                            <strong class="student-name">
+                                {{ etudiant.nom }}
+                            </strong>
+                        </td>
 
-</tr>
+                        <td>
+                            {{ etudiant.prenom }}
+                        </td>
 
-{% endfor %}
+                        <td>
 
-</tbody>
+                            {% for note in etudiant.notes %}
 
-</table>
+                                <span class="note-badge">
+                                    {{ note.note }}/20
+                                </span>
+
+                            {% empty %}
+
+                                <span class="no-note">
+                                    Aucune note
+                                </span>
+
+                            {% endfor %}
+
+                        </td>
+
+                        <td>
+
+                            {% if etudiant.moyenne %}
+
+                                <span class="average">
+                                    {{ etudiant.moyenne|floatformat:2 }}/20
+                                </span>
+
+                            {% else %}
+
+                                <span class="no-note">
+                                    Aucune note
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{% url 'ajouter_note' etudiant.id %}"
+                                class="add-note-btn"
+                            >
+                                + Ajouter une note
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="empty-students">
+                            Aucun étudiant trouvé.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock content %}
+

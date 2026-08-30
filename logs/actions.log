@@ -1,0 +1,5 @@
+2026-08-30 00:32:53,954 | INFO | scolarite.views | Note ajoutée : étudiant=16 | matière=anglais | note=10.0 | professeur=4
+2026-08-30 00:33:07,421 | INFO | scolarite.views | Note ajoutée : étudiant=16 | matière=anglais | note=12.0 | professeur=4
+2026-08-30 00:33:14,747 | INFO | scolarite.views | Note ajoutée : étudiant=12 | matière=anglais | note=5.0 | professeur=4
+2026-08-30 00:33:20,952 | INFO | scolarite.views | Note ajoutée : étudiant=12 | matière=anglais | note=6.0 | professeur=4
+2026-08-30 00:33:27,971 | INFO | scolarite.views | Note ajoutée : étudiant=12 | matière=anglais | note=15.0 | professeur=4

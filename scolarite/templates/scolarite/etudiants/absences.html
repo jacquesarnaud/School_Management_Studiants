@@ -1,53 +1,105 @@
+```html id="8ew3p4"
 {% extends "scolarite/etudiants/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'scolarite/etudiants/styles.css' %}">
+{% endblock %}
+
 
 {% block content %}
 
-<h2>
-    Mes absences
-</h2>
+<div class="dashboard-absences">
+
+    <div class="absence-header">
+
+        <div>
+            <h2>Mes absences</h2>
+            <p>Consultez l'historique de vos absences.</p>
+        </div>
+
+        <div class="absence-count">
+            <span>Total</span>
+            <strong>{{ total_absences }}</strong>
+        </div>
+
+    </div>
 
 
-<table>
+    <div class="absences-card">
 
-<thead>
-<tr>
-    <th>Matière</th>
-    <th>Date</th>
-    <th>Motif</th>
-</tr>
-</thead>
+        <div class="absences-table-container">
 
+            <table class="absences-table">
 
-<tbody>
+                <thead>
+                    <tr>
+                        <th>Matière</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
 
-{% for absence in absences %}
+                <tbody>
 
-<tr>
+                    {% for absence in absences %}
 
-<td>
-    {{ absence.matiere.nom_matiere }}
-</td>
+                        <tr>
 
+                            <td>
+                                <span class="matiere-name">
+                                    {{ absence.matiere.nom_matiere }}
+                                </span>
+                            </td>
 
-<td>
-    {{ absence.date }}
-</td>
+                            <td>
+                                <span class="absence-date">
+                                    {{ absence.date|date:"d/m/Y" }}
+                                </span>
+                            </td>
 
-</tr>
+                            <td>
 
+                                {% if absence.status == "justifiée" %}
 
-{% empty %}
+                                    <span class="status justifiee">
+                                        Justifiée
+                                    </span>
 
-<tr>
-    <td colspan="3">
-        Aucune absence enregistrée
-    </td>
-</tr>
+                                {% else %}
 
-{% endfor %}
+                                    <span class="status non-justifiee">
+                                        Non justifiée
+                                    </span>
 
-</tbody>
+                                {% endif %}
 
-</table>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="3" class="empty-absence">
+                                <strong>Aucune absence</strong>
+                                <span>
+                                    Vous n'avez aucune absence enregistrée.
+                                </span>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock content %}
+```

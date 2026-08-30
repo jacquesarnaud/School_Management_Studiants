@@ -1,7 +1,7 @@
 
 import logging
 from functools import wraps
-
+from collections import defaultdict
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -428,7 +428,35 @@ def mes_etudiant(request):
 
     return render(request, 'scolarite/professeur/mes_etudiant.html', {'etudiants': etudiants})
 
+def ajouter_absence(request):
+    professeur = request.user.professeur
 
+    if request.method == "POST":
+        form = AbsenceForm(professeur, request.POST)
+
+        if form.is_valid():
+            absence = form.save(commit=False)
+            absence.matiere = professeur.matiere
+            absence.save()
+
+            messages.success(
+                request,
+                "Absence enregistrée avec succès."
+            )
+
+            return redirect("ajouter_absence")
+
+    else:
+        form = AbsenceForm(professeur)
+
+    return render(
+        request,
+        "scolarite/professeur/ajouter_absence.html",
+        {
+            "form": form,
+            "matiere": professeur.matiere,
+        }
+    )
 # ── Étudiant ─────────────────────────────────────────────────────────────────
 
 @role_requis('etudiant')
@@ -447,20 +475,26 @@ def etu_dashboard(request):
 @role_requis('etudiant')
 def mes_notes(request):
     etudiant = request.user.etudiant
-    notes = Note.objects.filter(etudiant=etudiant).select_related('matiere')
-
-    return render(request, 'scolarite/etudiants/notes.html', {
-        'etudiant': etudiant,
-        'notes': notes,
-    })
-
+    notes = ( Note.objects .filter(etudiant=etudiant) .select_related('matiere') .order_by('matiere__nom_matiere', 'id') )
+    notes_par_matiere = defaultdict(list)
+    for note in notes:
+        notes_par_matiere[note.matiere].append(note)
+    matieres = []
+    for matiere, notes_matiere in notes_par_matiere.items():
+        moyenne = sum( note.note for note in notes_matiere ) / len(notes_matiere)
+        matieres.append({ 'matiere': matiere, 'notes': notes_matiere, 'moyenne': moyenne, })
+    
+    return render( request, 'scolarite/etudiants/notes.html', { 'etudiant': etudiant, 'matieres': matieres, } )
 
 @role_requis('etudiant')
 def mes_absences(request):
     etudiant = request.user.etudiant
-    absences = Absence.objects.filter(etudiant=etudiant).select_related('matiere')
+    absences = Absence.objects.filter(etudiant=etudiant).select_related('matiere').order_by('-date')
+
+    total_absences = absences.count()
 
     return render(request, 'scolarite/etudiants/absences.html', {
         'etudiant': etudiant,
         'absences': absences,
+        'total_absences': total_absences,
     })

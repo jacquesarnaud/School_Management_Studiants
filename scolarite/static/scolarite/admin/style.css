@@ -1,107 +1,4 @@
- =========================================================
-   RESET & GÉNÉRAL
-========================================================= */
 
-* {
-    margin: 0;
-    padding : 0;
-    box-sizing : border-box;
-    font-family : Arial, sans-serif;
-}
-
-body {
-    background: #f4f6f9;
-}
-
-.container {
-    display: flex;
-    min-height: 100vh;
-}
-
-.content {
-    width: calc(100% - 260px);
-    min-height: 100vh;
-    margin-left: 260px;
-    padding: 30px;
-}
-
-
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
-.nav_bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 260px;
-    height: 100vh;
-    padding: 25px 20px;
-    background: #2c3e50;
-    color: white;
-}
-
-.nav_bar h2 {
-    margin-bottom: 40px;
-    text-align: center;
-    font-size: 24px;
-}
-
-.nav_bar ul {
-    list-style: none;
-}
-
-.nav_bar ul li {
-    margin-bottom: 15px;
-}
-
-.nav_bar ul li a {
-    display: block;
-    padding: 12px 15px;
-    border-radius: 8px;
-    color: white;
-    text-decoration: none;
-    transition: .3s;
-}
-
-.nav_bar ul li a i {
-    width: 25px;
-    margin-right: 8px;
-}
-
-.nav_bar ul li a:hover {
-    padding-left: 25px;
-    background: #3498db;
-}
-
-.deconnexion {
-    position: absolute;
-    bottom: 100px;
-    left: 20px;
-}
-
-.deconnexion button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.deconnexion button:hover {
-    background: rgba(255,255,255,.15);
-    transform: scale(1.1);
-}
-
-.deconnexion button:active {
-    transform: scale(.9);
-}
 
 /* =========================================================
    DASHBOARD
@@ -855,14 +752,18 @@ body {
 }
 
 
+
 /* =========================================================
-   RESPONSIVE
+   TABLETTE
    ========================================================= */
 
 @media (max-width: 900px) {
-    .professor-header {
-        flex-direction: column;
-        align-items: flex-start;
+
+
+    .content {
+        width: calc(100% - 230px);
+        margin-left: 230px;
+        padding: 20px;
     }
 
     .page-container {
@@ -881,10 +782,39 @@ body {
     }
 }
 
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
 @media (max-width: 768px) {
+
+    /* -------------------------
+       CONTENU
+       ------------------------- */
+
+    .content {
+        width: 100%;
+        margin-left: 0;
+        padding: 75px 20px 20px;
+    }
+
+
+    .dashboard {
+        padding: 20px;
+        padding-top: 75px;
+    }
+
+
+    /* -------------------------
+       FORMULAIRES
+       ------------------------- */
+
     .form-container {
-        width: auto;
-        margin: 20px;
+        width: 100%;
+        max-width: 100%;
+
+        margin: 20px 0;
         padding: 20px;
     }
 
@@ -892,15 +822,30 @@ body {
         font-size: 24px;
     }
 
+
+    /* -------------------------
+       PAGES
+       ------------------------- */
+
     .student-page,
     .professor-page,
     .user-page {
-        padding: 15px;
+        padding: 5  px;
     }
+
+
+    /* -------------------------
+       TABLEAUX
+       ------------------------- */
 
     .student-table {
         min-width: 700px;
     }
+
+
+    /* -------------------------
+       FORM INPUT
+       ------------------------- */
 
     .admin-form input,
     .admin-form select,
@@ -910,29 +855,85 @@ body {
     }
 }
 
+
+/* =========================================================
+   PETITS TÉLÉPHONES
+   ========================================================= */
+
 @media (max-width: 600px) {
-    .professor-page {
-        padding: 15px;
+
+    .content {
+        padding: 70px 15px 20px;
     }
 
-    .professor-header,
-    .user-header {
-        width: 100%;
+    .dashboard {
+        padding: 70px 15px 20px;
     }
+
+
+    /* -------------------------
+       CARTES
+       ------------------------- */
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+
+    /* -------------------------
+       HEADERS
+       ------------------------- */
+
+    .professor-header,
+    .user-header,
+    .student-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+
+    /* -------------------------
+       FILTRE
+       ------------------------- */
 
     .professor-header form,
     .role-filter {
         width: 100%;
     }
 
+    .role-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .role-filter select {
+        width: 100%;
+    }
+
+
+    /* -------------------------
+       BOUTON AJOUT
+       ------------------------- */
+
     .btn-add {
         width: 100%;
     }
+
+
+    /* -------------------------
+       TABLEAUX
+       ------------------------- */
 
     .professor-table,
     .user-table {
         min-width: 650px;
     }
+
+
+    /* -------------------------
+       MATIÈRES
+       ------------------------- */
 
     .page-container {
         padding: 15px;
@@ -952,10 +953,15 @@ body {
         min-width: 500px;
     }
 
+
+    /* -------------------------
+       IDENTIFIANTS / DÉTAIL
+       ------------------------- */
+
     .credentials-page,
     .edit-form-container,
     .detail-container {
-        margin: 20px 15px;
+        margin: 20px 0;
         padding: 20px;
     }
 
@@ -964,6 +970,11 @@ body {
     .edit-form-container h2 {
         font-size: 21px;
     }
+
+
+    /* -------------------------
+       TABLE IDENTIFIANTS
+       ------------------------- */
 
     .credentials-table th,
     .credentials-table td {
@@ -979,6 +990,11 @@ body {
         width: 100%;
     }
 
+
+    /* -------------------------
+       ACTIONS
+       ------------------------- */
+
     .action-buttons {
         flex-direction: column;
     }
@@ -989,13 +1005,34 @@ body {
     }
 }
 
-@media (max-width: 500px) {
-    .user-actions {
-        flex-direction: column;
-        align-items: stretch;
+
+/* =========================================================
+   TRÈS PETITS ÉCRANS
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .menu-toggle {
+        top: 10px;
+        left: 10px;
+
+        width: 42px;
+        height: 42px;
     }
 
-    .user-actions button {
-        width: 100%;
+    .content {
+        padding: 65px 10px 15px;
+    }
+
+    .dashboard {
+        padding: 65px 10px 15px;
+    }
+
+    .card {
+        padding: 20px 15px;
+    }
+
+    .card p {
+        font-size: 30px;
     }
 }

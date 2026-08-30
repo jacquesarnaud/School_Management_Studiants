@@ -1,40 +1,105 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Professeur Dashboard</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="{% static 'scolarite/etudiants/styles.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'scolarite/admin/style_base.css' %}">
+    {% block extra_css %}
+    
+    {% endblock %}
+
 </head>
+
 <body>
 
-<div class="container" >
+    <div class="container">
 
-    <nav class="nav_bar" style="flex-direction: row; display: block; ;">
-        <h2>Professeur</h2>
+        <!-- Bouton hamburger -->
+        <button class="menu-toggle" id="menuToggle" type="button">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-        <ul>
+
+        <!-- NAVBAR -->
+        <nav class="nav_bar" id="navBar">
+
+            <h2>Professeur</h2>
+
+         <ul>
             <li><a href="{% url 'prof_dashboard' %}">Accueil</a></li>
             <li><a href="{% url 'mes_etudiant' %}">Mes etudiant</a></li> 
-            <li><a href="{% comment %}{% url 'mes_absences' %}{% endcomment %}">Absences</a></li>
+            <li><a href="{% url 'ajouter_absence' %}">Absences</a></li>
                        
         </ul>
-        <form action="{% url 'Deconnexion' %}">
-            <button >Se deconnecter</button>            
-        </form>
-    </nav>
-
-    <main class="content">
-        {% block content %}
 
 
+            <!-- Déconnexion -->
+            <form class="deconnexion"
+                  method="post"
+                  action="{% url 'Deconnexion' %}">
 
-        {% endblock content %}
-    </main>
+                {% csrf_token %}
 
-</div>
+                <button type="submit">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
+
+            </form>
+
+        </nav>
+
+
+        <!-- CONTENU -->
+        <main class="content">
+
+            {% block content %}
+
+            {% endblock content %}
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT MENU -->
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navBar = document.getElementById("navBar");
+
+            if (!menuToggle || !navBar) {
+                console.log("Menu introuvable");
+                return;
+            }
+
+            menuToggle.addEventListener("click", function () {
+
+                navBar.classList.toggle("active");
+
+                const icon = menuToggle.querySelector("i");
+
+                if (navBar.classList.contains("active")) {
+                    icon.classList.remove("fa-bars");
+                    icon.classList.add("fa-xmark");
+                } else {
+                    icon.classList.remove("fa-xmark");
+                    icon.classList.add("fa-bars");
+                }
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>

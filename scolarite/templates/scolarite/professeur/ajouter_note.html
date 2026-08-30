@@ -1,29 +1,74 @@
 {% extends "scolarite/professeur/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'scolarite/prof/style_prof.css' %}">
+{% endblock %}
 
 {% block content %}
 
-<h2>Ajouter une note à {{ etudiant.nom }} {{ etudiant.prenom }}</h2>
+<div class="add-note-page">
+
+    <div class="add-note-card">
+
+        <div class="add-note-header">
+            <div class="note-icon">📝</div>
+
+            <div>
+                <h2>Ajouter une note</h2>
+                <p>
+                    Étudiant :
+                    <strong>{{ etudiant.nom }} {{ etudiant.prenom }}</strong>
+                </p>
+            </div>
+        </div>
 
 
-<form method="POST">
+        <form method="POST" class="note-form">
 
-{% csrf_token %}
+            {% csrf_token %}
 
-<label>Note</label>
+            <div class="form-group">
 
-<input 
-    type="number"
-    name="note"
-    min="0"
-    max="20"
->
+                <label for="note">
+                    Note
+                </label>
+
+                <input
+                    id="note"
+                    type="number"
+                    name="note"
+                    min="0"
+                    max="20"
+                    step="0.01"
+                    placeholder="Exemple : 15"
+                    required
+                >
+
+                <small>
+                    Entrez une note comprise entre 0 et 20.
+                </small>
+
+            </div>
 
 
-<button type="submit">
-    Enregistrer
-</button>
+            <div class="form-actions">
 
-</form>
+                <a href="{% url 'mes_etudiant' %}" class="cancel-btn">
+                    Annuler
+                </a>
 
-    
+                <button type="submit" class="save-note-btn">
+                    Enregistrer la note
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
 {% endblock content %}
+

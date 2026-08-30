@@ -34,3 +34,22 @@ class NoteForm(forms.ModelForm):
         if not 0 <= note <= 20:
             raise forms.ValidationError("La note doit être comprise entre 0 et 20.")
         return note
+
+class AbsenceForm(forms.ModelForm):
+    class Meta: 
+        model = Absence
+        fields = ['etudiant', 'date', 'status']
+
+    widgets = { 
+        'date': forms.DateInput(
+            format='%d/%m/%Y',
+            attrs={
+                'type': 'date',
+                "placeholder": "JJ/MM/AAAA",
+            } ),
+        }
+    
+    def __init__(self, professeur, *args, **kwargs): 
+        super().__init__(*args, **kwargs)
+        self.fields['etudiant'].queryset = Etudiant.objects.filter( classe=professeur.classe )
+        self.fields['status'].choices = Absence.STATUTS

@@ -1,6 +1,10 @@
 {% extends "scolarite/admin/base.html" %}
 
+{% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'scolarite/admin/style.css' %}">
+{% endblock %}
 {% block content %}
 
 <form method="post">

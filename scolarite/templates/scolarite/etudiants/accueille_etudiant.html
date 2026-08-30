@@ -1,5 +1,8 @@
 {% extends "scolarite/etudiants/base.html" %}
-
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'scolarite/etudiants/styles.css' %}">
+{% endblock %}
 {% block content %}
 
 <div class="dashboard">

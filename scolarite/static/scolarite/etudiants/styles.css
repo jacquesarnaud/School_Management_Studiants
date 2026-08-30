@@ -1,51 +1,585 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+
+/* =========================================================
+   DASHBOARD ÉTUDIANT
+========================================================= */
+
+.dashboard {
+    padding: 30px;
+    min-height: 100vh;
+    background: #f5f8fc;
+    color: #1e293b;
 }
 
-.container{
-    display:flex;
-    min-height:100vh;
+/* =========================
+   EN-TÊTE
+========================= */
+
+.dashboard h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1e3a8a;
 }
 
-.nav_bar{
-    width:260px;
-    background:#1e3c72;
-    color:white;
-    padding:25px 20px;
+.dashboard > p {
+    margin-bottom: 30px;
+    color: #64748b;
+    font-size: 15px;
 }
 
-.nav_bar h2{
-    text-align:center;
-    margin-bottom:40px;
-    font-size:24px;
+/* =========================
+   CARTES
+========================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    margin-bottom: 35px;
 }
 
-.nav_bar ul{
-    list-style:none;
+.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.08);
+    transition: 0.3s ease;
 }
 
-.nav_bar ul li{
-    margin-bottom:15px;
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
 }
 
-.nav_bar ul li a{
-    display:block;
-    text-decoration:none;
-    color:white;
-    padding:12px 15px;
-    border-radius:8px;
-    transition:0.3s;
+.card h3 {
+    margin-bottom: 15px;
+    color: #2563eb;
+    font-size: 19px;
 }
 
-.nav_bar ul li a:hover{
-    background:#2a5298;
+/* =========================
+   LISTE DES MATIÈRES
+========================= */
+
+.card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-.content{
-    flex:1;
-    padding:30px;
-    background:#f5f7fa;
+.card li {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+    color: #334155;
+    transition: 0.2s ease;
+}
+
+.card li:hover {
+    background: #dbeafe;
+    padding-left: 17px;
+}
+
+/* =========================
+   SECTION ACTIONS
+========================= */
+
+.section {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.08);
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    color: #1e3a8a;
+    font-size: 21px;
+}
+
+/* =========================
+   BOUTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================================================
+   MES NOTES - DASHBOARD ÉTUDIANT
+========================================================= */
+
+.dashboard-notes {
+    padding: 30px;
+    min-height: 100vh;
+    background: #f5f8fc;
+}
+
+.dashboard-notes h2 {
+    margin-bottom: 30px;
+    color: #1e3a8a;
+    font-size: 28px;
+}
+
+/* =========================
+   CARTE MATIÈRE
+========================= */
+
+.matiere-card {
+    background: #ffffff;
+    margin-bottom: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        8px 8px 0 #dbeafe,
+        0 5px 20px rgba(30, 58, 138, 0.10);
+
+    transition: 0.3s ease;
+}
+
+.matiere-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        12px 12px 0 #bfdbfe,
+        0 10px 25px rgba(37, 99, 235, 0.15);
+}
+
+/* =========================
+   EN-TÊTE MATIÈRE
+========================= */
+
+.matiere-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.matiere-header h3 {
+    margin: 0;
+    color: #1e3a8a;
+    font-size: 20px;
+}
+
+.moyenne {
+    background: #eff6ff;
+    color: #2563eb;
+
+    padding: 10px 15px;
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+.moyenne strong {
+    color: #1e3a8a;
+}
+
+/* =========================
+   NOTES
+========================= */
+
+.notes-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.note-box {
+    min-width: 110px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    transition: 0.25s ease;
+}
+
+.note-box:hover {
+    transform: translateY(-4px) rotateX(5deg);
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+.note-box span {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+.note-box strong {
+    color: #2563eb;
+    font-size: 18px;
+}
+
+/* =========================
+   AUCUNE NOTE
+========================= */
+
+.empty {
+    background: #ffffff;
+    padding: 30px;
+
+    text-align: center;
+
+    border-radius: 12px;
+    color: #64748b;
+
+    border: 1px solid #e2e8f0;
+}
+
+
+/* =========================================================
+   PAGE : MES ABSENCES
+========================================================= */
+
+.dashboard-absences {
+    min-height: 100vh;
+    padding: 30px;
+    background: #f5f8fc;
+}
+
+/* =========================================================
+   EN-TÊTE
+========================================================= */
+
+.absence-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.absence-header h2 {
+    margin: 0 0 8px;
+    color: #1e3a8a;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.absence-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* =========================================================
+   COMPTEUR TOTAL
+========================================================= */
+
+.absence-count {
+    min-width: 110px;
+    padding: 15px 20px;
+
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow: 6px 6px 0 #dbeafe;
+
+    transition: 0.3s ease;
+}
+
+.absence-count:hover {
+    transform: translateY(-3px);
+    box-shadow: 8px 8px 0 #bfdbfe;
+}
+
+.absence-count span {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+.absence-count strong {
+    color: #2563eb;
+    font-size: 26px;
+}
+
+/* =========================================================
+   CARTE DU TABLEAU
+========================================================= */
+
+.absences-card {
+    width: 100%;
+    padding: 20px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+
+    box-shadow:
+        8px 8px 0 #dbeafe,
+        0 5px 20px rgba(30, 58, 138, 0.08);
+}
+
+/* =========================================================
+   CONTENEUR TABLEAU
+========================================================= */
+
+.absences-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* =========================================================
+   TABLEAU
+========================================================= */
+
+.absences-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* =========================================================
+   EN-TÊTE DU TABLEAU
+========================================================= */
+
+.absences-table thead {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.absences-table th {
+    padding: 16px 18px;
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   CELLULES
+========================================================= */
+
+.absences-table td {
+    padding: 16px 18px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #334155;
+    font-size: 14px;
+}
+
+/* =========================================================
+   LIGNES
+========================================================= */
+
+.absences-table tbody tr {
+    transition: 0.2s ease;
+}
+
+.absences-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.absences-table tbody tr:hover {
+    background: #eff6ff;
+}
+
+/* =========================================================
+   MATIÈRE
+========================================================= */
+
+.matiere-name {
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.absence-date {
+    color: #475569;
+    font-weight: 500;
+}
+
+/* =========================================================
+   STATUT
+========================================================= */
+
+.status {
+    display: inline-block;
+
+    padding: 7px 13px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Absence justifiée */
+
+.status.justifiee {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Absence non justifiée */
+
+.status.non-justifiee {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* =========================================================
+   AUCUNE ABSENCE
+========================================================= */
+
+.empty-absence {
+    padding: 50px 20px !important;
+    text-align: center;
+}
+
+.empty-absence strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #1e3a8a;
+    font-size: 18px;
+}
+
+.empty-absence span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================================
+   RESPONSIVE TABLETTE / MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .dashboard-absences {
+        padding: 20px;
+    }
+
+    .absence-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .absence-header h2 {
+        font-size: 24px;
+    }
+
+    .absence-count {
+        width: 100%;
+    }
+
+    .absences-card {
+        padding: 10px;
+    }
+
+    .absences-table th,
+    .absences-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .dashboard-notes {
+        padding: 20px;
+    }
+
+    .dashboard-notes h2 {
+        font-size: 24px;
+    }
+
+    .matiere-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .notes-container {
+        gap: 10px;
+    }
+
+    .note-box {
+        flex: 1 1 90px;
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        padding: 20px;
+    }
+
+    .dashboard h1 {
+        font-size: 24px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+    }
 }

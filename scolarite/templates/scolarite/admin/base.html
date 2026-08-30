@@ -5,47 +5,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="{% static 'scolarite/admin/style.css' %}">
 
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'scolarite/admin/style_base.css' %}">
+    {% block extra_css %}
+    
+    {% endblock %}
 </head>
 
 <body>
 
-    <div  class="container">
+    <div class="container">
 
-        <nav class="nav_bar">
+        <!-- Bouton hamburger -->
+        <button class="menu-toggle" id="menuToggle" type="button">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+
+        <!-- NAVBAR -->
+        <nav class="nav_bar" id="navBar">
+
             <h2>Administration</h2>
 
             <ul>
-                <li><a href="{% url 'admin_dashboard' %} ">Tableau de bord</a></li>
-                {% comment %} <li><a href="{% url 'users_liste' %}">Gestion des utilisateurs</a></li> {% endcomment %}
-                <li><a href="{% url 'liste_etu' %}">Gestion des étudiants</a></li>
-                <li><a href=" {% url 'liste_prof' %} ">Gestion des professeurs</a></li>
-                <li><a href=" {% url 'liste_matiere' %}">Gestion des Matiere</a></li>
-                <li><a href=" {% url 'liste_classe' %} ">Gestion des classe</a></li>
-                <li><a href="">Statistiques</a></li>
+                <li>
+                    <a href="{% url 'admin_dashboard' %}">
+                        Tableau de bord
+                    </a>
+                </li>
 
+                <li>
+                    <a href="{% url 'liste_etu' %}">
+                        Gestion des étudiants
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'liste_prof' %}">
+                        Gestion des professeurs
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'liste_matiere' %}">
+                        Gestion des matières
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'liste_classe' %}">
+                        Gestion des classes
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        Statistiques
+                    </a>
+                </li>
             </ul>
-            <form class="deconnexion" method="post" action="{% url 'Deconnexion' %}">
+
+
+            <!-- Déconnexion -->
+            <form class="deconnexion"
+                  method="post"
+                  action="{% url 'Deconnexion' %}">
+
                 {% csrf_token %}
+
                 <button type="submit">
                     <i class="fa-solid fa-power-off"></i>
                 </button>
+
             </form>
+
         </nav>
 
+
+        <!-- CONTENU -->
         <main class="content">
+
             {% block content %}
 
-
-
             {% endblock content %}
+
         </main>
 
     </div>
 
-</body>
 
+    <!-- JAVASCRIPT MENU -->
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navBar = document.getElementById("navBar");
+
+            if (!menuToggle || !navBar) {
+                console.log("Menu introuvable");
+                return;
+            }
+
+            menuToggle.addEventListener("click", function () {
+
+                navBar.classList.toggle("active");
+
+                const icon = menuToggle.querySelector("i");
+
+                if (navBar.classList.contains("active")) {
+                    icon.classList.remove("fa-bars");
+                    icon.classList.add("fa-xmark");
+                } else {
+                    icon.classList.remove("fa-xmark");
+                    icon.classList.add("fa-bars");
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
 </html>

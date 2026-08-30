@@ -3,7 +3,7 @@ venv/
 .env/
 .venv/
 env/
-.venv
+!.venv
 # Cache Python
 __pycache__/
 *.py[cod]
@@ -12,13 +12,13 @@ __pycache__/
 # Bases de données SQLite
 *.db
 *.sqlite3
-db.sqlite3
+!db.sqlite3
 # Journaux
 !.log
 
 # Fichiers de configuration locaux
 .env.local
-.env.*
+!.env.*
 
 # Fichiers PyCharm
 .idea/

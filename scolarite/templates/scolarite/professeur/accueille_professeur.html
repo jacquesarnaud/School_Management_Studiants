@@ -1,5 +1,11 @@
 {% extends "scolarite/professeur/base.html" %}
 
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'scolarite/prof/style_prof.css' %}">
+{% endblock %}
+
 {% block content %}
 
 <div class="dashboard">
@@ -24,7 +30,7 @@
         <h2>Actions rapides</h2>
 
         <a href="" class="btn">mes etudiants</a>
-        <a href="" class="btn">Gerer les absences</a>
+        <a href="{% url "ajouter_absence" %}" class="btn">Gerer les absences</a>
 
     </div>
 

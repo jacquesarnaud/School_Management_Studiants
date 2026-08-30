@@ -1,0 +1,66 @@
+```html
+{% extends "scolarite/professeur/base.html" %}
+
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'scolarite/prof/style_prof.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="add-absence-page">
+
+    <div class="add-absence-card">
+
+        <div class="absence-form-header">
+
+            <div class="absence-icon">
+                📋
+            </div>
+
+            <div>
+                <h2>Ajouter une absence</h2>
+
+                <p>
+                    Matière :
+                    <strong>
+                        {{ matiere.nom_matiere }}
+                    </strong>
+                </p>
+            </div>
+
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="form-actions">
+
+                <a
+                    href="{% url 'mes_etudiant' %}"
+                    class="cancel-btn"
+                >
+                    Annuler
+                </a>
+
+                <button
+                    type="submit"
+                    class="save-absence-btn"
+                >
+                    Enregistrer l'absence
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock content %}
+```
