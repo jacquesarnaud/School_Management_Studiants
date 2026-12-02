@@ -11,17 +11,13 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
-from pathlib import Path
 import os
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-load_dotenv(BASE_DIR / ".venv")
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
-
+load_dotenv(BASE_DIR / ".env.local")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
@@ -29,8 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-wcf@e4+5do)h$dfh!pgadkk6!p#m*@b*qeg4lr3p4v$^@07ney'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.getenv("DJANGO_DEBUG", "false").strip().lower() in {"1", "true", "yes"}
 
 ALLOWED_HOSTS = [
     "127.0.0.1",
@@ -85,13 +80,32 @@ WSGI_APPLICATION = 'ecole.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
+TURSO_DATABASE_URL = os.getenv("TURSO_DATABASE_URL")
+TURSO_AUTH_TOKEN = os.getenv("TURSO_AUTH_TOKEN")
+
+if DEBUG:
+    DATABASES = {
         "default": {
-            "ENGINE": "django_libsql",
-            "NAME": os.getenv("TURSO_DATABASE_URL"),
-            "AUTH_TOKEN": os.getenv("TURSO_AUTH_TOKEN"),
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "local_dev.sqlite3",
         }
     }
+elif TURSO_DATABASE_URL and TURSO_AUTH_TOKEN:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django_libsql",
+            "NAME": TURSO_DATABASE_URL,
+            "AUTH_TOKEN": TURSO_AUTH_TOKEN,
+        }
+    }
+elif TURSO_DATABASE_URL or TURSO_AUTH_TOKEN:
+    raise ImproperlyConfigured(
+        "Configurez les deux variables TURSO_DATABASE_URL et TURSO_AUTH_TOKEN."
+    )
+else:
+    raise ImproperlyConfigured(
+        "Base de données absente : configurez Turso ou activez DJANGO_DEBUG=true en local."
+    )
 
 
 

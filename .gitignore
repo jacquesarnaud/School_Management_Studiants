@@ -18,7 +18,8 @@ __pycache__/
 
 # Fichiers de configuration locaux
 .env.local
-!.env.*
+.env.*.local
+!.env.example
 
 # Fichiers PyCharm
 .idea/
