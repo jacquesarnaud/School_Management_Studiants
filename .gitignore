@@ -17,6 +17,7 @@ __pycache__/
 !.log
 
 # Fichiers de configuration locaux
+.env
 .env.local
 .env.*.local
 !.env.example

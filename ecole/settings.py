@@ -17,20 +17,27 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# .env is the primary configuration file; .env.local remains a fallback for
+# existing local setups. Existing process environment variables take priority.
+load_dotenv(BASE_DIR / ".env")
 load_dotenv(BASE_DIR / ".env.local")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-wcf@e4+5do)h$dfh!pgadkk6!p#m*@b*qeg4lr3p4v$^@07ney'
-
 DEBUG = os.getenv("DJANGO_DEBUG", "false").strip().lower() in {"1", "true", "yes"}
 
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    raise ImproperlyConfigured("Configurez la variable DJANGO_SECRET_KEY.")
+
 ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "localhost",
-    "jaarnaud.pythonanywhere.com",
+    host.strip()
+    for host in os.getenv(
+        "DJANGO_ALLOWED_HOSTS",
+        "127.0.0.1,localhost,jaarnaud.pythonanywhere.com",
+    ).split(",")
+    if host.strip()
 ]
 
 # Application definition
