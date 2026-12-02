@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Etudiants Dashboard</title>
+    <title>{% block title %}Espace élève{% endblock %} · SGS</title>
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -15,6 +15,7 @@
     {% block extra_css %}
     
     {% endblock %}
+    <link rel="stylesheet" href="{% static 'scolarite/design-system.css' %}">
 </head>
 
 <body>
@@ -22,15 +23,19 @@
     <div class="container">
 
         <!-- Bouton hamburger -->
-        <button class="menu-toggle" id="menuToggle" type="button">
-            <i class="fa-solid fa-bars"></i>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-controls="navBar" aria-expanded="false" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
 
 
         <!-- NAVBAR -->
-        <nav class="nav_bar" id="navBar">
+        <nav class="nav_bar" id="navBar" aria-label="Navigation principale">
 
-            <h2>Etudiant</h2>
+            <a class="brand-lockup" href="{% url 'etudiant_dashboard' %}">
+                <span class="brand-icon" aria-hidden="true">S</span>
+                <span><strong>SGS</strong><small>Espace élève</small></span>
+            </a>
+            <p class="nav-section-label">VIE SCOLAIRE</p>
 
             <ul>
                 <li><a href="{% url 'etudiant_dashboard' %}">Accueil</a></li>
@@ -47,7 +52,8 @@
                 {% csrf_token %}
 
                 <button type="submit">
-                    <i class="fa-solid fa-power-off"></i>
+                    <i class="fa-solid fa-power-off" aria-hidden="true"></i>
+                    <span>Déconnexion</span>
                 </button>
 
             </form>
@@ -56,7 +62,7 @@
 
 
         <!-- CONTENU -->
-        <main class="content">
+        <main class="content" id="contenu">
 
             {% block content %}
 
@@ -69,35 +75,7 @@
 
     <!-- JAVASCRIPT MENU -->
     
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-
-            const menuToggle = document.getElementById("menuToggle");
-            const navBar = document.getElementById("navBar");
-
-            if (!menuToggle || !navBar) {
-                console.log("Menu introuvable");
-                return;
-            }
-
-            menuToggle.addEventListener("click", function () {
-
-                navBar.classList.toggle("active");
-
-                const icon = menuToggle.querySelector("i");
-
-                if (navBar.classList.contains("active")) {
-                    icon.classList.remove("fa-bars");
-                    icon.classList.add("fa-xmark");
-                } else {
-                    icon.classList.remove("fa-xmark");
-                    icon.classList.add("fa-bars");
-                }
-
-            });
-
-        });
-    </script>
+    <script src="{% static 'scolarite/app.js' %}" defer></script>
 
 </body>
 </html>

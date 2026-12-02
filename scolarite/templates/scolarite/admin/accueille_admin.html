@@ -38,10 +38,10 @@
     <div class="section">
         <h2>Actions rapides</h2>
 
-        <a href="ajouter_etudiant" class="btn">Ajouter un étudiant</a>
-        <a href="ajouter_professeur" class="btn">Ajouter un professeur</a>
-        <a href="" class="btn">Créer une classe</a>
-        <a href="" class="btn">Ajouter une matiere</a>
+        <a href="{% url 'ajouter_etudiant' %}" class="btn">Ajouter un étudiant</a>
+        <a href="{% url 'ajouter_professeur' %}" class="btn">Ajouter un professeur</a>
+        <a href="{% url 'liste_classe' %}" class="btn">Gérer les classes</a>
+        <a href="{% url 'liste_matiere' %}" class="btn">Gérer les matières</a>
     </div>
     <div class="user-page">
 
@@ -98,7 +98,6 @@
                     <tr>
                         <th>Email</th>
                         <th>Rôle</th>
-                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -118,51 +117,6 @@
 
                         </td>
 
-                        <td>
-
-                            <div class="action-buttons">
-
-                                <form action="" method="get">
-
-                                    <button class="btn-detail"
-                                            type="submit">
-
-                                        <i class="fa-solid fa-eye"></i>
-                                        Détail
-
-                                    </button>
-
-                                </form>
-
-
-                                <form action="" method="get">
-
-                                    <button class="btn-modifier"
-                                            type="submit">
-
-                                        <i class="fa-solid fa-pen"></i>
-                                        Modifier
-
-                                    </button>
-
-                                </form>
-
-
-                                <form action="" method="get">
-
-                                    <button class="btn-delete"
-                                            type="submit">
-
-                                        <i class="fa-solid fa-trash"></i>
-                                        Supprimer
-
-                                    </button>
-
-                                </form>
-
-                            </div>
-
-                        </td>
 
                     </tr>
 
@@ -170,7 +124,7 @@
 
                     <tr>
 
-                        <td colspan="3"
+                        <td colspan="2"
                             class="empty-message">
 
                             Aucun utilisateur trouvé pour ce rôle.

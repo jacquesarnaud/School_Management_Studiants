@@ -2,16 +2,23 @@
 
 {% block content %}
 
-<div class="hero_co">
-    <form class="hero_cont" method="post">
+<main class="hero_co">
+    <section class="hero_cont" aria-labelledby="login-title">
+        <a class="back-link" href="{% url 'accueille' %}">← Retour à l’accueil</a>
+        <div class="brand-mark brand-mark--small" aria-hidden="true">SGS</div>
+        <p class="eyebrow">PORTAIL SCOLAIRE</p>
+        <h1 id="login-title">Ravi de vous revoir</h1>
+        <p class="login-intro">Connectez-vous pour accéder à votre espace.</p>
+        <form method="post">
 
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button class =" btn_co " type="submit">Se connecter</button>
+        <button class="btn_co" type="submit">Se connecter <span aria-hidden="true">→</span></button>
 
-    </form>
-</div>
+        </form>
+    </section>
+</main>
 
 
 {% endblock content %}

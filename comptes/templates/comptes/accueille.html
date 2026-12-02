@@ -4,16 +4,16 @@
 
 <div class="hero">
     <div class="hero-content">
-        <h1>Bienvenue sur votre portail scolaire</h1>
+        <div class="brand-mark" aria-hidden="true">SGS</div>
+        <p class="eyebrow">ESPACE SCOLAIRE</p>
+        <h1>Le suivi de l’école, simplement.</h1>
 
         <p>
             Gérez facilement les élèves, les enseignants, les classes,
             les matières, les notes et les absences depuis une seule plateforme.
         </p>
 
-        <a href="{% url 'connexion' %}" >
-            <button class="btn">Se connecter</button>
-        </a>
+        <a href="{% url 'connexion' %}" class="btn">Accéder à mon espace <span aria-hidden="true">→</span></a>
     </div>
 </div>
 

@@ -1,9 +1,9 @@
 from django.urls import path
-from .views import *
+from .views import Accueille, Connecter, Deconnection
 
 urlpatterns = [
     path('',Accueille.as_view(),name='accueille' ),
     path('connexion/',Connecter.as_view(),name='connexion' ),
-    path('Deconnexion/',Connecter.as_view(),name='Deconnexion' )
+    path('Deconnexion/', Deconnection, name='Deconnexion'),
 
     ]

@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.views.generic import TemplateView, CreateView,FormView
 from django.contrib.auth import authenticate, login,logout
+from django.views.decorators.http import require_POST
 from .forme import ConnexionForm
 
 
@@ -37,5 +38,7 @@ class Connecter(FormView):
 
         return redirect("index")
 
+@require_POST
 def Deconnection(request):
     logout(request)
+    return redirect("connexion")
